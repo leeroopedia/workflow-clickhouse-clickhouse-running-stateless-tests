@@ -1,0 +1,55 @@
+# Default configuration for ClickHouse stateless test workflow
+#
+# Paths are relative to the ClickHouse source root unless otherwise noted.
+
+build:
+  # Path to the ClickHouse source directory
+  source_dir: "."
+  # Build directory name (relative to source_dir)
+  build_dir: "build"
+  # Build type: Release, Debug, RelWithDebInfo
+  build_type: "RelWithDebInfo"
+  # Additional CMake flags (list of strings)
+  cmake_flags: []
+  # Sanitizer: none, address, thread, undefined, memory
+  sanitizer: "none"
+
+server:
+  # Server configuration file (relative to source_dir)
+  config_file: "programs/server/config.xml"
+  # TCP native protocol port
+  tcp_port: 9000
+  # HTTP interface port
+  http_port: 8123
+  # Maximum seconds to wait for server readiness
+  startup_timeout: 60
+  # Seconds between readiness polls
+  poll_interval: 0.5
+
+testing:
+  # Test directory (relative to source_dir)
+  test_dir: "tests/queries/0_stateless"
+  # Test runner script (relative to source_dir)
+  test_runner: "tests/clickhouse-test"
+  # Test name patterns to run (empty list = all tests)
+  test_patterns: []
+  # Number of parallel test jobs (0 = auto-detect)
+  jobs: 0
+  # Per-test timeout in seconds
+  timeout: 180
+  # Disable randomized settings for deterministic results
+  no_random_settings: false
+  # Disable randomized MergeTree settings
+  no_random_merge_tree_settings: false
+  # Automatically update .reference files on mismatch
+  record: false
+  # Maximum retries for transient failures
+  max_retries: 3
+
+analysis:
+  # Show full diff on failure
+  show_diff: true
+  # Output format: text, json
+  output_format: "text"
+  # Path to write results summary (empty = stdout only)
+  results_file: ""
